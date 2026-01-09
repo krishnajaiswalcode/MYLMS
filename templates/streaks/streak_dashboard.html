@@ -1,0 +1,299 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Streaks - {{ site_name }}{% endblock %}
+
+{% block extra_css %}
+<style>
+.streak-hero {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    color: white;
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.streak-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.streak-number {
+    font-size: 4rem;
+    font-weight: bold;
+    text-shadow: 0 0 20px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 2;
+}
+
+.streak-label {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    position: relative;
+    z-index: 2;
+}
+
+.streak-message {
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-top: 1rem;
+    backdrop-filter: blur(10px);
+    position: relative;
+    z-index: 2;
+}
+
+.chart-container {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+}
+
+.leaderboard-item {
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 0.5rem;
+    transition: all 0.2s;
+}
+
+.leaderboard-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.leaderboard-item.current-user {
+    background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+    border: 2px solid var(--bs-primary);
+}
+
+.rank-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+}
+
+.rank-1 { background: linear-gradient(135deg, #ffd700 0%, #ffb347 100%); }
+.rank-2 { background: linear-gradient(135deg, #c0c0c0 0%, #a8a8a8 100%); }
+.rank-3 { background: linear-gradient(135deg, #cd7f32 0%, #a0522d 100%); }
+.rank-other { background: linear-gradient(135deg, #6c757d 0%, #495057 100%); }
+
+.streak-stats {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 1rem;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Streak Hero -->
+    <div class="streak-hero">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="mb-3">
+                    <i class="fas fa-fire me-2"></i>
+                    Your Learning Streak
+                </h1>
+                <div class="streak-display">
+                    <div class="streak-number">{{ streak_status.current_streak }}</div>
+                    <div class="streak-label">Day Streak</div>
+                </div>
+                <div class="streak-message">
+                    <h5>{{ streak_status.message }}</h5>
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="streak-emoji">
+                    {% if streak_status.is_streak_active_today %}
+                        🔥
+                    {% else %}
+                        💪
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Streak Stats -->
+    <div class="streak-stats">
+        <div class="row">
+            <div class="col-md-3 mb-3">
+                <div class="stat-card">
+                    <div class="stat-icon mb-2">
+                        <i class="fas fa-trophy fa-2x"></i>
+                    </div>
+                    <h3 class="mb-1">{{ streak_status.best_streak }}</h3>
+                    <small>Best Streak</small>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stat-card">
+                    <div class="stat-icon mb-2">
+                        <i class="fas fa-calendar-check fa-2x"></i>
+                    </div>
+                    <h3 class="mb-1">{{ user.learning_streak.total_learning_days }}</h3>
+                    <small>Learning Days</small>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stat-card">
+                    <div class="stat-icon mb-2">
+                        <i class="fas fa-users fa-2x"></i>
+                    </div>
+                    <h3 class="mb-1">{{ user_rank }}</h3>
+                    <small>Your Rank</small>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stat-card">
+                    <div class="stat-icon mb-2">
+                        <i class="fas fa-chart-line fa-2x"></i>
+                    </div>
+                    <h3 class="mb-1">{{ total_users }}</h3>
+                    <small>Total Users</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Activity Chart -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="chart-container">
+                <h4 class="mb-4">
+                    <i class="fas fa-chart-bar me-2 text-primary"></i>
+                    Last 30 Days Activity
+                </h4>
+                <canvas id="streakChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-crown me-2 text-warning"></i>
+                        Leaderboard
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    {% for streak in leaderboard %}
+                    <div class="leaderboard-item d-flex align-items-center {% if streak.user == user %}current-user{% endif %}">
+                        <div class="me-3">
+                            <div class="rank-badge rank-{% if forloop.counter == 1 %}1{% elif forloop.counter == 2 %}2{% elif forloop.counter == 3 %}3{% else %}other{% endif %}">
+                                {{ forloop.counter }}
+                            </div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-0">
+                                {{ streak.user.username }}
+                                {% if streak.user == user %}
+                                    <span class="badge bg-primary ms-2">You</span>
+                                {% endif %}
+                            </h6>
+                            <small class="text-muted">{{ streak.total_learning_days }} learning days</small>
+                        </div>
+                        <div class="text-end">
+                            <div class="streak-count">
+                                <i class="fas fa-fire text-warning me-1"></i>
+                                <strong>{{ streak.current_streak }}</strong>
+                            </div>
+                            <small class="text-muted">current</small>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('streakChart').getContext('2d');
+    const chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: {{ chart_labels|safe }},
+            datasets: [{
+                label: 'Lessons Completed',
+                data: {{ chart_data|safe }},
+                borderColor: '#ff6b35',
+                backgroundColor: 'rgba(255, 107, 53, 0.1)',
+                borderWidth: 3,
+                fill: true,
+                tension: 0.4,
+                pointBackgroundColor: '#ff6b35',
+                pointBorderColor: '#fff',
+                pointBorderWidth: 2,
+                pointRadius: 5,
+                pointHoverRadius: 7
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1
+                    }
+                },
+                x: {
+                    ticks: {
+                        maxTicksLimit: 7
+                    }
+                }
+            },
+            elements: {
+                point: {
+                    hoverBorderWidth: 3
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}
+{% endblock %}

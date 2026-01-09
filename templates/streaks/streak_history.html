@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Streak History - {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="mb-2">
+                <i class="fas fa-history me-2 text-primary"></i>
+                Streak History
+            </h1>
+            <p class="text-muted mb-0">Your daily learning activity and statistics</p>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <div class="stat-icon mb-3">
+                        <i class="fas fa-calendar-day fa-2x text-primary"></i>
+                    </div>
+                    <h3 class="text-primary">{{ total_days }}</h3>
+                    <p class="text-muted mb-0">Total Days</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <div class="stat-icon mb-3">
+                        <i class="fas fa-graduation-cap fa-2x text-success"></i>
+                    </div>
+                    <h3 class="text-success">{{ total_lessons }}</h3>
+                    <p class="text-muted mb-0">Lessons Completed</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <div class="stat-icon mb-3">
+                        <i class="fas fa-clock fa-2x text-info"></i>
+                    </div>
+                    <h3 class="text-info">{{ total_minutes }}</h3>
+                    <p class="text-muted mb-0">Minutes Learned</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <div class="stat-icon mb-3">
+                        <i class="fas fa-chart-line fa-2x text-warning"></i>
+                    </div>
+                    <h3 class="text-warning">{{ average_per_day|floatformat:1 }}</h3>
+                    <p class="text-muted mb-0">Avg per Day</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Daily Activity Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Daily Activity</h5>
+                </div>
+                <div class="card-body p-0">
+                    {% if daily_checks %}
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Lessons</th>
+                                        <th>Time Spent</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for check in daily_checks %}
+                                    <tr>
+                                        <td>
+                                            <strong>{{ check.date|date:"M d, Y" }}</strong>
+                                            <br>
+                                            <small class="text-muted">{{ check.date|date:"l" }}</small>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-primary">{{ check.lesson_count }}</span>
+                                        </td>
+                                        <td>
+                                            {{ check.total_minutes }} min
+                                        </td>
+                                        <td>
+                                            {% if check.lesson_count > 0 %}
+                                                <span class="badge bg-success">
+                                                    <i class="fas fa-check me-1"></i>
+                                                    Active
+                                                </span>
+                                            {% else %}
+                                                <span class="badge bg-secondary">
+                                                    <i class="fas fa-times me-1"></i>
+                                                    No Activity
+                                                </span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Pagination -->
+                        {% if is_paginated %}
+                        <div class="card-footer">
+                            <nav aria-label="Daily activity pagination">
+                                <ul class="pagination justify-content-center mb-0">
+                                    {% if page_obj.has_previous %}
+                                        <li class="page-item">
+                                            <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                                                <i class="fas fa-chevron-left"></i>
+                                            </a>
+                                        </li>
+                                    {% endif %}
+                                    
+                                    <li class="page-item active">
+                                        <span class="page-link">{{ page_obj.number }}</span>
+                                    </li>
+                                    
+                                    {% if page_obj.has_next %}
+                                        <li class="page-item">
+                                            <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+                                                <i class="fas fa-chevron-right"></i>
+                                            </a>
+                                        </li>
+                                    {% endif %}
+                                </ul>
+                            </nav>
+                        </div>
+                        {% endif %}
+                    {% else %}
+                        <div class="p-4 text-center">
+                            <i class="fas fa-calendar-times fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">No activity recorded yet</h5>
+                            <p class="text-muted mb-0">Start learning to see your daily activity here!</p>
+                            <a href="{% url 'courses:course_list' %}" class="btn btn-primary mt-3">
+                                Browse Courses
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.stat-icon {
+    opacity: 0.8;
+}
+
+.table th {
+    border-top: none;
+    font-weight: 600;
+    color: var(--bs-gray-700);
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.page-link {
+    color: var(--bs-primary);
+}
+
+.page-link:hover {
+    color: var(--bs-primary);
+}
+
+.page-item.active .page-link {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+}
+</style>
+{% endblock %}

@@ -1,0 +1,193 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Register - {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <!-- Register Card -->
+            <div class="card futuristic-card border-primary border-opacity-50">
+                <div class="card-body p-4 p-md-5">
+                    <!-- Header -->
+                    <div class="text-center mb-4">
+                        <div class="icon-wrapper mb-3">
+                            <div class="rounded-circle bg-primary bg-opacity-10 p-3 d-inline-block">
+                                <i class="fas fa-user-plus fa-2x text-primary"></i>
+                            </div>
+                        </div>
+                        <h2 class="fw-bold mb-2">Join {{ site_name }}</h2>
+                        <p class="text-muted">Start your learning journey today</p>
+                    </div>
+                    
+                    <!-- Register Form -->
+                    <form method="POST" action="{% url 'users:register' %}">
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="username" class="form-label">
+                                    <i class="fas fa-user me-2"></i>Username
+                                </label>
+                                <input type="text" 
+                                       name="username" 
+                                       id="username" 
+                                       class="form-control futuristic-input"
+                                       placeholder="Choose a username"
+                                       required>
+                                <div class="form-text">This will be your display name</div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">
+                                    <i class="fas fa-envelope me-2"></i>Email
+                                </label>
+                                <input type="email" 
+                                       name="email" 
+                                       id="email" 
+                                       class="form-control futuristic-input"
+                                       placeholder="your@email.com"
+                                       required>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="password1" class="form-label">
+                                    <i class="fas fa-lock me-2"></i>Password
+                                </label>
+                                <input type="password" 
+                                       name="password1" 
+                                       id="password1" 
+                                       class="form-control futuristic-input"
+                                       placeholder="Create a password"
+                                       required>
+                                <div class="form-text">Minimum 8 characters</div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="password2" class="form-label">
+                                    <i class="fas fa-lock me-2"></i>Confirm Password
+                                </label>
+                                <input type="password" 
+                                       name="password2" 
+                                       id="password2" 
+                                       class="form-control futuristic-input"
+                                       placeholder="Confirm your password"
+                                       required>
+                            </div>
+                        </div>
+                        
+                        <!-- Learning Preferences -->
+                        <div class="card futuristic-card border-info border-opacity-25 mb-4">
+                            <div class="card-body">
+                                <h6 class="fw-bold mb-3">
+                                    <i class="fas fa-cog me-2"></i>Learning Preferences
+                                </h6>
+                                
+                                <div class="mb-3">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" 
+                                               type="checkbox" 
+                                               id="include_weekends" 
+                                               name="include_weekends"
+                                               checked>
+                                        <label class="form-check-label" for="include_weekends">
+                                            Include weekends in streak calculation
+                                        </label>
+                                    </div>
+                                    <div class="form-text">
+                                        Uncheck if you don't want Saturdays and Sundays to count toward your streak
+                                    </div>
+                                </div>
+                                
+                                <div class="alert alert-info bg-info bg-opacity-10 border-info border-opacity-25">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    <small>
+                                        You can change these preferences anytime in your profile settings.
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Terms -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" 
+                                       type="checkbox" 
+                                       id="terms" 
+                                       name="terms"
+                                       required>
+                                <label class="form-check-label" for="terms">
+                                    I agree to the 
+                                    <a href="#" class="text-primary text-decoration-none">Terms of Service</a> 
+                                    and 
+                                    <a href="#" class="text-primary text-decoration-none">Privacy Policy</a>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <div class="d-grid mb-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-rocket me-2"></i>Start Learning Journey
+                            </button>
+                        </div>
+                        
+                        <!-- Login Link -->
+                        <div class="text-center">
+                            <p class="text-muted mb-0">
+                                Already have an account?
+                                <a href="{% url 'users:login' %}" class="text-primary text-decoration-none fw-bold">
+                                    Sign in here
+                                </a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Benefits -->
+            <div class="row mt-4 g-3">
+                <div class="col-md-4">
+                    <div class="card futuristic-card border-success border-opacity-25 h-100">
+                        <div class="card-body text-center p-3">
+                            <i class="fas fa-fire text-success mb-2"></i>
+                            <h6 class="mb-0">Streak Tracking</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card futuristic-card border-info border-opacity-25 h-100">
+                        <div class="card-body text-center p-3">
+                            <i class="fas fa-graduation-cap text-info mb-2"></i>
+                            <h6 class="mb-0">Free Courses</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card futuristic-card border-warning border-opacity-25 h-100">
+                        <div class="card-body text-center p-3">
+                            <i class="fas fa-chart-line text-warning mb-2"></i>
+                            <h6 class="mb-0">Progress Analytics</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-check-input:checked {
+        background-color: var(--primary-blue);
+        border-color: var(--primary-blue);
+    }
+    
+    .form-switch .form-check-input:checked {
+        background-color: var(--primary-blue);
+        border-color: var(--primary-blue);
+    }
+</style>
+{% endblock %}

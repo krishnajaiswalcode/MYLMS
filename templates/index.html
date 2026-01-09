@@ -1,0 +1,364 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Welcome to {{ site_name }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-3 fw-bold mb-4">
+                    Learn Daily.
+                    <span class="text-gradient d-block">Build Streaks.</span>
+                    <span class="text-gradient">Master Skills.</span>
+                </h1>
+                <p class="lead mb-4">
+                    The futuristic LMS that turns learning into a daily habit with streak tracking, 
+                    smart reminders, and sequential lessons.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'users:dashboard' %}" class="btn btn-primary btn-lg px-4">
+                            <i class="fas fa-rocket me-2"></i>Go to Dashboard
+                        </a>
+                    {% else %}
+                        <a href="{% url 'users:register' %}" class="btn btn-primary btn-lg px-4">
+                            <i class="fas fa-rocket me-2"></i>Start Learning Free
+                        </a>
+                        <a href="{% url 'users:login' %}" class="btn btn-outline-primary btn-lg px-4">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login
+                        </a>
+                    {% endif %}
+                    <a href="#features" class="btn btn-outline-light btn-lg px-4">
+                        <i class="fas fa-play-circle me-2"></i>See Demo
+                    </a>
+                </div>
+                
+                <!-- Stats -->
+                <div class="row mt-5 pt-4">
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <h3 class="fw-bold text-primary">500+</h3>
+                            <p class="text-muted mb-0">Active Learners</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <h3 class="fw-bold text-primary">100+</h3>
+                            <p class="text-muted mb-0">Daily Streaks</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <h3 class="fw-bold text-primary">50+</h3>
+                            <p class="text-muted mb-0">Courses</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="hero-visual mt-5 mt-lg-0">
+                    <div class="position-relative">
+                        <!-- Animated Streak Card -->
+                        <div class="streak-card-animated position-absolute top-0 start-0">
+                            <div class="card futuristic-card border-primary border-opacity-50">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center">
+                                        <div class="streak-fire me-3">
+                                            <i class="fas fa-fire fa-2x text-warning"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="mb-0">7-Day Streak</h5>
+                                            <small class="text-muted">Keep going!</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Main Dashboard Preview -->
+                        <div class="dashboard-preview">
+                            <div class="card futuristic-card border-0">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h5 class="mb-0">Learning Dashboard</h5>
+                                        <span class="badge bg-primary">Live</span>
+                                    </div>
+                                    <div class="progress mb-3" style="height: 10px;">
+                                        <div class="progress-bar bg-primary" style="width: 75%"></div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <small class="text-muted">Today's Progress</small>
+                                            <h6>3/4 Lessons</h6>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted">Current Streak</small>
+                                            <h6><i class="fas fa-fire text-warning"></i> 7 days</h6>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Lesson Card -->
+                        <div class="lesson-card-animated position-absolute bottom-0 end-0">
+                            <div class="card futuristic-card border-info border-opacity-50">
+                                <div class="card-body">
+                                    <h6 class="mb-2">Next Lesson</h6>
+                                    <p class="mb-1">Python Functions</p>
+                                    <div class="d-flex justify-content-between">
+                                        <small class="text-muted">10 min</small>
+                                        <span class="badge bg-info">Ready</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="py-5 bg-dark">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold mb-3">Why Choose <span class="text-gradient">{{ site_name }}</span>?</h2>
+            <p class="lead text-muted">Designed for modern learners with futuristic features</p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Feature 1: Streak System -->
+            <div class="col-lg-4">
+                <div class="feature-card card futuristic-card h-100 border-primary border-opacity-25">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-4">
+                            <div class="icon-wrapper bg-primary bg-opacity-10 rounded-circle p-3 d-inline-block">
+                                <i class="fas fa-fire fa-2x text-primary"></i>
+                            </div>
+                        </div>
+                        <h4 class="fw-bold mb-3">Daily Streaks</h4>
+                        <p class="text-muted mb-0">
+                            Build and maintain learning streaks with our smart tracking system. 
+                            Never miss a day with automated reminders.
+                        </p>
+                        <div class="mt-4">
+                            <span class="badge bg-primary bg-opacity-25 text-primary me-2">🔥 Streaks</span>
+                            <span class="badge bg-primary bg-opacity-25 text-primary">📊 Analytics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 2: Sequential Learning -->
+            <div class="col-lg-4">
+                <div class="feature-card card futuristic-card h-100 border-info border-opacity-25">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-4">
+                            <div class="icon-wrapper bg-info bg-opacity-10 rounded-circle p-3 d-inline-block">
+                                <i class="fas fa-layer-group fa-2x text-info"></i>
+                            </div>
+                        </div>
+                        <h4 class="fw-bold mb-3">Sequential Lessons</h4>
+                        <p class="text-muted mb-0">
+                            Progress through courses in logical order. Each lesson unlocks 
+                            the next, ensuring comprehensive understanding.
+                        </p>
+                        <div class="mt-4">
+                            <span class="badge bg-info bg-opacity-25 text-info me-2">📚 Courses</span>
+                            <span class="badge bg-info bg-opacity-25 text-info">🔓 Progressive</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 3: Smart Analytics -->
+            <div class="col-lg-4">
+                <div class="feature-card card futuristic-card h-100 border-warning border-opacity-25">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-4">
+                            <div class="icon-wrapper bg-warning bg-opacity-10 rounded-circle p-3 d-inline-block">
+                                <i class="fas fa-chart-line fa-2x text-warning"></i>
+                            </div>
+                        </div>
+                        <h4 class="fw-bold mb-3">Smart Analytics</h4>
+                        <p class="text-muted mb-0">
+                            Track your learning patterns with detailed analytics. 
+                            Get insights on your best learning times and progress trends.
+                        </p>
+                        <div class="mt-4">
+                            <span class="badge bg-warning bg-opacity-25 text-warning me-2">📈 Insights</span>
+                            <span class="badge bg-warning bg-opacity-25 text-warning">🎯 Goals</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold mb-3">How <span class="text-gradient">{{ site_name }}</span> Works</h2>
+            <p class="lead text-muted">Start learning in 3 simple steps</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="text-center">
+                    <div class="step-number mb-3">
+                        <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center" 
+                             style="width: 60px; height: 60px;">
+                            <span class="h4 mb-0">1</span>
+                        </div>
+                    </div>
+                    <h4 class="fw-bold mb-3">Choose a Course</h4>
+                    <p class="text-muted">
+                        Browse our curated collection of courses designed for sequential learning.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="text-center">
+                    <div class="step-number mb-3">
+                        <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center" 
+                             style="width: 60px; height: 60px;">
+                            <span class="h4 mb-0">2</span>
+                        </div>
+                    </div>
+                    <h4 class="fw-bold mb-3">Learn Daily</h4>
+                    <p class="text-muted">
+                        Complete at least one lesson daily to maintain your learning streak.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="text-center">
+                    <div class="step-number mb-3">
+                        <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center" 
+                             style="width: 60px; height: 60px;">
+                            <span class="h4 mb-0">3</span>
+                        </div>
+                    </div>
+                    <h4 class="fw-bold mb-3">Track Progress</h4>
+                    <p class="text-muted">
+                        Watch your skills grow with detailed progress tracking and streak analytics.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-primary bg-opacity-10">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="display-5 fw-bold mb-4">Ready to Start Your Learning Journey?</h2>
+                <p class="lead mb-4">
+                    Join thousands of learners who are building daily habits and mastering new skills.
+                </p>
+                <div class="d-flex justify-content-center gap-3">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'courses:course_list' %}" class="btn btn-primary btn-lg px-5">
+                            <i class="fas fa-play me-2"></i>Continue Learning
+                        </a>
+                    {% else %}
+                        <a href="{% url 'users:register' %}" class="btn btn-primary btn-lg px-5">
+                            <i class="fas fa-user-plus me-2"></i>Get Started Free
+                        </a>
+                        <a href="{% url 'users:login' %}" class="btn btn-outline-primary btn-lg px-5">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login
+                        </a>
+                    {% endif %}
+                </div>
+                <p class="text-muted mt-3">
+                    No credit card required. Start with our free plan.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero-visual {
+        position: relative;
+        height: 400px;
+    }
+    
+    .streak-card-animated {
+        animation: float 6s ease-in-out infinite;
+        z-index: 2;
+    }
+    
+    .lesson-card-animated {
+        animation: float 6s ease-in-out infinite reverse;
+        z-index: 2;
+    }
+    
+    .dashboard-preview {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 80%;
+        z-index: 1;
+        animation: pulse 4s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+    }
+    
+    @keyframes pulse {
+        0%, 100% { transform: translate(-50%, -50%) scale(1); }
+        50% { transform: translate(-50%, -50%) scale(1.02); }
+    }
+    
+    .text-gradient {
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .futuristic-card {
+        background: rgba(15, 23, 42, 0.7);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        box-shadow: var(--shadow-card);
+        transition: all 0.3s ease;
+    }
+    
+    .futuristic-card:hover {
+        border-color: rgba(59, 130, 246, 0.5);
+        box-shadow: var(--shadow-glow);
+        transform: translateY(-5px);
+    }
+    
+    .feature-card {
+        transition: all 0.3s ease;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-10px);
+    }
+    
+    .step-number .rounded-circle {
+        background: var(--gradient-primary);
+        color: white;
+        font-weight: bold;
+    }
+</style>
+{% endblock %}

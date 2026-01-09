@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Login - {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <!-- Login Card -->
+            <div class="card futuristic-card border-primary border-opacity-50">
+                <div class="card-body p-4 p-md-5">
+                    <!-- Header -->
+                    <div class="text-center mb-4">
+                        <div class="icon-wrapper mb-3">
+                            <div class="rounded-circle bg-primary bg-opacity-10 p-3 d-inline-block">
+                                <i class="fas fa-sign-in-alt fa-2x text-primary"></i>
+                            </div>
+                        </div>
+                        <h2 class="fw-bold mb-2">Welcome Back</h2>
+                        <p class="text-muted">Sign in to continue your learning journey</p>
+                    </div>
+                    
+                    <!-- Login Form -->
+                    <form method="POST" action="{% url 'users:login' %}">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label for="username" class="form-label">
+                                <i class="fas fa-user me-2"></i>Username
+                            </label>
+                            <input type="text" 
+                                   name="username" 
+                                   id="username" 
+                                   class="form-control futuristic-input"
+                                   placeholder="Enter your username"
+                                   required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="password" class="form-label">
+                                <i class="fas fa-lock me-2"></i>Password
+                            </label>
+                            <input type="password" 
+                                   name="password" 
+                                   id="password" 
+                                   class="form-control futuristic-input"
+                                   placeholder="Enter your password"
+                                   required>
+                            <div class="text-end mt-2">
+                                <a href="#" class="text-primary text-decoration-none small">
+                                    Forgot password?
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Remember Me -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="remember" name="remember">
+                                <label class="form-check-label" for="remember">
+                                    Remember me
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <div class="d-grid mb-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                            </button>
+                        </div>
+                        
+                        <!-- Divider -->
+                        <div class="divider my-4">
+                            <span class="text-muted">Or continue with</span>
+                        </div>
+                        
+                        <!-- Social Login (Placeholder) -->
+                        <div class="row g-2 mb-4">
+                            <div class="col">
+                                <button type="button" class="btn btn-outline-light w-100">
+                                    <i class="fab fa-google me-2"></i>Google
+                                </button>
+                            </div>
+                            <div class="col">
+                                <button type="button" class="btn btn-outline-light w-100">
+                                    <i class="fab fa-github me-2"></i>GitHub
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Register Link -->
+                        <div class="text-center">
+                            <p class="text-muted mb-0">
+                                Don't have an account?
+                                <a href="{% url 'users:register' %}" class="text-primary text-decoration-none fw-bold">
+                                    Sign up here
+                                </a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Demo Credentials -->
+            <div class="card futuristic-card border-info border-opacity-25 mt-4">
+                <div class="card-body p-3">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-info-circle text-info me-3"></i>
+                        <div>
+                            <small class="text-muted">
+                                <strong>Demo Account:</strong> demo / demo123
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .futuristic-input {
+        background: rgba(15, 23, 42, 0.5);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: #e2e8f0;
+        transition: all 0.3s ease;
+    }
+    
+    .futuristic-input:focus {
+        background: rgba(15, 23, 42, 0.7);
+        border-color: var(--primary-blue);
+        box-shadow: 0 0 0 0.25rem rgba(14, 165, 233, 0.25);
+        color: #ffffff;
+    }
+    
+    .divider {
+        display: flex;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .divider::before,
+    .divider::after {
+        content: '';
+        flex: 1;
+        border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+    }
+    
+    .divider span {
+        padding: 0 15px;
+    }
+    
+    .icon-wrapper {
+        animation: float 3s ease-in-out infinite;
+    }
+</style>
+{% endblock %}

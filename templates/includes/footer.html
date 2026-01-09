@@ -1,0 +1,79 @@
+<footer class="footer mt-auto py-4 bg-dark border-top border-primary border-opacity-25">
+    <div class="container">
+        <div class="row">
+            <!-- Brand -->
+            <div class="col-lg-4 mb-4">
+                <h5 class="brand-font mb-3">
+                    <i class="fas fa-bolt text-primary me-2"></i>
+                    {{ site_name }}
+                </h5>
+                <p class="text-muted">{{ site_description }}</p>
+                <div class="social-links">
+                    <a href="#" class="text-primary me-3"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-primary me-3"><i class="fab fa-github"></i></a>
+                    <a href="#" class="text-primary me-3"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div class="col-lg-2 col-md-6 mb-4">
+                <h6 class="text-uppercase fw-bold mb-3">Learn</h6>
+                <ul class="list-unstyled">
+                    <li><a href="{% url 'courses:course_list' %}" class="text-muted text-decoration-none">Courses</a></li>
+                    <li><a href="{% url 'streaks:dashboard' %}" class="text-muted text-decoration-none">Streaks</a></li>
+                    <li><a href="{% url 'courses:progress' %}" class="text-muted text-decoration-none">Progress</a></li>
+                </ul>
+            </div>
+            
+            <!-- Support -->
+            <div class="col-lg-2 col-md-6 mb-4">
+                <h6 class="text-uppercase fw-bold mb-3">Support</h6>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-muted text-decoration-none">Help Center</a></li>
+                    <li><a href="#" class="text-muted text-decoration-none">FAQ</a></li>
+                    <li><a href="#" class="text-muted text-decoration-none">Contact</a></li>
+                </ul>
+            </div>
+            
+            <!-- Legal -->
+            <div class="col-lg-2 col-md-6 mb-4">
+                <h6 class="text-uppercase fw-bold mb-3">Legal</h6>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-muted text-decoration-none">Privacy Policy</a></li>
+                    <li><a href="#" class="text-muted text-decoration-none">Terms of Service</a></li>
+                    <li><a href="#" class="text-muted text-decoration-none">Cookie Policy</a></li>
+                </ul>
+            </div>
+            
+            <!-- Streak Stats -->
+            <div class="col-lg-2 col-md-6 mb-4">
+                <h6 class="text-uppercase fw-bold mb-3">Community</h6>
+                <div class="text-muted">
+                    <div class="mb-2">
+                        <i class="fas fa-fire text-warning me-2"></i>
+                        <span>{{ total_users|default:"1000" }}+ Learners</span>
+                    </div>
+                    <div class="mb-2">
+                        <i class="fas fa-clock text-info me-2"></i>
+                        <span>{{ total_lessons|default:"500" }}+ Lessons</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <hr class="my-4 border-primary border-opacity-25">
+        
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start">
+                <p class="text-muted mb-0">
+                    &copy; {% now "Y" %} {{ site_name }}. All rights reserved.
+                </p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <p class="text-muted mb-0">
+                    Made with <i class="fas fa-heart text-danger"></i> for lifelong learners by Krishna Jaiswal
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>

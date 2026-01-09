@@ -1,0 +1,210 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ course.title }} - {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Course Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card course-header">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h1 class="mb-2">{{ course.title }}</h1>
+                            <p class="text-muted mb-3">{{ course.description }}</p>
+                            <div class="course-meta mb-3">
+                                <span class="badge bg-primary me-2">{{ course.difficulty|title }}</span>
+                                <span class="badge bg-info me-2">{{ course.total_lessons }} Lessons</span>
+                                <span class="badge bg-success">{{ course.duration_formatted }}</span>
+                            </div>
+                            {% if course.created_by %}
+                                <small class="text-muted">Created by {{ course.created_by.username }}</small>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <div class="progress-circle mb-3">
+                                <div class="progress-circle-inner">
+                                    <span class="progress-number">{{ progress_percentage|floatformat:0 }}%</span>
+                                    <span class="progress-label">Complete</span>
+                                </div>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress">
+                                    <div class="progress-bar bg-primary" role="progressbar" 
+                                         style="width: {{ progress_percentage }}%" 
+                                         aria-valuenow="{{ progress_percentage }}" 
+                                         aria-valuemin="0" aria-valuemax="100">
+                                    </div>
+                                </div>
+                                <small class="text-muted mt-1">{{ completed_count }} of {{ total_lessons }} lessons</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lessons List -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-list me-2"></i>
+                        Course Lessons
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    {% if lessons %}
+                        <div class="list-group list-group-flush">
+                            {% for lesson in lessons %}
+                            <div class="list-group-item lesson-item {% if lesson.is_locked %}locked{% endif %}">
+                                <div class="d-flex align-items-center">
+                                    <div class="lesson-number me-3">
+                                        {% if lesson.is_completed %}
+                                            <i class="fas fa-check-circle text-success"></i>
+                                        {% elif lesson.is_locked %}
+                                            <i class="fas fa-lock text-muted"></i>
+                                        {% else %}
+                                            <span class="badge bg-primary">{{ forloop.counter }}</span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="lesson-content flex-grow-1">
+                                        <h6 class="mb-1">
+                                            {% if lesson.is_locked %}
+                                                {{ lesson.title }}
+                                                <small class="text-muted">(Locked)</small>
+                                            {% else %}
+                                                <a href="{% url 'courses:lesson_detail' course.slug lesson.slug %}" 
+                                                   class="text-decoration-none">
+                                                    {{ lesson.title }}
+                                                </a>
+                                            {% endif %}
+                                        </h6>
+                                        <div class="lesson-meta">
+                                            <small class="text-muted me-3">
+                                                <i class="fas fa-clock me-1"></i>
+                                                {{ lesson.duration_minutes }} min
+                                            </small>
+                                            {% if lesson.video_url %}
+                                                <small class="text-muted">
+                                                    <i class="fas fa-video me-1"></i>
+                                                    Video available
+                                                </small>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="lesson-actions">
+                                        {% if lesson.is_locked %}
+                                            <span class="btn btn-sm btn-outline-secondary disabled">
+                                                <i class="fas fa-lock me-1"></i>
+                                                Locked
+                                            </span>
+                                        {% elif lesson.is_completed %}
+                                            <a href="{% url 'courses:lesson_detail' course.slug lesson.slug %}" 
+                                               class="btn btn-sm btn-success">
+                                                <i class="fas fa-check me-1"></i>
+                                                Review
+                                            </a>
+                                        {% else %}
+                                            <a href="{% url 'courses:lesson_detail' course.slug lesson.slug %}" 
+                                               class="btn btn-sm btn-primary">
+                                                <i class="fas fa-play me-1"></i>
+                                                Start
+                                            </a>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="p-4 text-center">
+                            <i class="fas fa-book-open fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">No lessons available</h5>
+                            <p class="text-muted mb-0">Lessons will be added to this course soon!</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.course-header {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.progress-circle {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.progress-circle-inner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.progress-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--bs-primary);
+}
+
+.progress-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--bs-gray-600);
+}
+
+.progress-bar-container {
+    max-width: 200px;
+    margin: 0 auto;
+}
+
+.lesson-item {
+    padding: 1rem;
+    border-left: 4px solid transparent;
+    transition: all 0.2s;
+}
+
+.lesson-item:hover {
+    background-color: #f8f9fa;
+    border-left-color: var(--bs-primary);
+}
+
+.lesson-item.locked {
+    opacity: 0.6;
+}
+
+.lesson-number {
+    width: 40px;
+    text-align: center;
+}
+
+.lesson-content h6 a {
+    color: inherit;
+}
+
+.lesson-content h6 a:hover {
+    color: var(--bs-primary);
+}
+
+.lesson-meta {
+    display: flex;
+    align-items: center;
+}
+</style>
+{% endblock %}

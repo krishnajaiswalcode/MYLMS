@@ -1,0 +1,271 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ lesson.title }} - {{ site_name }}{% endblock %}
+
+{% block extra_css %}
+<style>
+.lesson-content {
+    line-height: 1.6;
+}
+
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    max-width: 100%;
+    background: #000;
+    margin-bottom: 1rem;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.lesson-navigation {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 1rem;
+}
+
+.completion-form {
+    background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+    border: 2px dashed #2196f3;
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.completion-form.completed {
+    background: linear-gradient(135deg, #e8f5e8 0%, #f3e5f5 100%);
+    border-color: #4caf50;
+}
+
+.timer-display {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--bs-primary);
+    font-family: 'Orbitron', monospace;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="{% url 'courses:course_list' %}">Courses</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="{% url 'courses:course_detail' course.slug %}">{{ course.title }}</a>
+            </li>
+            <li class="breadcrumb-item active">{{ lesson.title }}</li>
+        </ol>
+    </nav>
+
+    <!-- Lesson Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h1 class="mb-2">{{ lesson.title }}</h1>
+                            <div class="lesson-meta">
+                                <span class="badge bg-info me-2">
+                                    <i class="fas fa-clock me-1"></i>
+                                    {{ lesson.duration_minutes }} minutes
+                                </span>
+                                {% if lesson.video_url %}
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-video me-1"></i>
+                                        Video Lesson
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            {% if is_completed %}
+                                <div class="completion-status completed">
+                                    <i class="fas fa-check-circle text-success fa-2x"></i>
+                                    <div class="mt-2">
+                                        <strong class="text-success">Completed</strong>
+                                    </div>
+                                </div>
+                            {% else %}
+                                <div class="completion-status pending">
+                                    <i class="fas fa-circle text-muted fa-2x"></i>
+                                    <div class="mt-2">
+                                        <small class="text-muted">Not completed</small>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lesson Content -->
+    <div class="row">
+        <div class="col-lg-8 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <!-- Video Section -->
+                    {% if lesson.video_url %}
+                    <div class="video-container mb-4">
+                        <iframe src="{{ lesson.video_url }}" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                    {% endif %}
+
+                    <!-- Lesson Content -->
+                    <div class="lesson-content">
+                        {{ lesson.content|safe }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completion Form -->
+            {% if not is_completed %}
+            <div class="card mt-4">
+                <div class="card-body">
+                    <form method="post" id="completion-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="time_spent" id="time_spent" value="0">
+                        
+                        <div class="completion-form">
+                            <i class="fas fa-clock fa-3x text-primary mb-3"></i>
+                            <h4>Ready to complete this lesson?</h4>
+                            <p class="text-muted mb-4">Click the button below to mark this lesson as completed</p>
+                            
+                            <div class="mb-3">
+                                <div class="timer-display">
+                                    <span id="minutes">00</span>:<span id="seconds">00</span>
+                                </div>
+                                <small class="text-muted">Time spent on this page</small>
+                            </div>
+                            
+                            <button type="submit" name="complete" class="btn btn-success btn-lg">
+                                <i class="fas fa-check me-2"></i>
+                                Mark as Completed
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Lesson Navigation -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">Lesson Navigation</h6>
+                </div>
+                <div class="card-body lesson-navigation">
+                    {% if previous_lesson %}
+                        <div class="mb-3">
+                            <small class="text-muted">Previous Lesson</small>
+                            <br>
+                            <a href="{% url 'courses:lesson_detail' course.slug previous_lesson.slug %}" 
+                               class="btn btn-outline-secondary btn-sm">
+                                <i class="fas fa-arrow-left me-1"></i>
+                                {{ previous_lesson.title }}
+                            </a>
+                        </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <small class="text-muted">Current Lesson</small>
+                        <br>
+                        <span class="badge bg-primary">{{ lesson.title }}</span>
+                    </div>
+
+                    {% if next_lesson %}
+                        <div>
+                            <small class="text-muted">Next Lesson</small>
+                            <br>
+                            <a href="{% url 'courses:lesson_detail' course.slug next_lesson.slug %}" 
+                               class="btn btn-primary btn-sm">
+                                {{ next_lesson.title }}
+                                <i class="fas fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Course Progress -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">Course Progress</h6>
+                </div>
+                <div class="card-body">
+                    <div class="progress mb-2">
+                        <div class="progress-bar bg-primary" role="progressbar" 
+                             style="width: {{ progress_percentage }}%" 
+                             aria-valuenow="{{ progress_percentage }}" 
+                             aria-valuemin="0" aria-valuemax="100">
+                        </div>
+                    </div>
+                    <small class="text-muted">
+                        {{ completed_count }} of {{ total_lessons }} lessons completed
+                    </small>
+                    
+                    <div class="mt-3">
+                        <a href="{% url 'courses:course_detail' course.slug %}" class="btn btn-outline-primary btn-sm w-100">
+                            <i class="fas fa-list me-1"></i>
+                            Back to Course
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Timer functionality
+    let seconds = 0;
+    let minutes = 0;
+    let timerInterval;
+    
+    function updateTimer() {
+        seconds++;
+        if (seconds >= 60) {
+            seconds = 0;
+            minutes++;
+        }
+        
+        document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+        document.getElementById('time_spent').value = (minutes * 60) + seconds;
+    }
+    
+    // Start timer
+    timerInterval = setInterval(updateTimer, 1000);
+    
+    // Update timer on form submit
+    document.getElementById('completion-form').addEventListener('submit', function() {
+        clearInterval(timerInterval);
+    });
+});
+</script>
+{% endblock %}
+{% endblock %}
